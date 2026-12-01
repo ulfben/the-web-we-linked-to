@@ -8,7 +8,7 @@ For example, set the minimum age to **10 years**. When a post reaches its tenth 
 
 Requires WordPress 6.2 and PHP 7.4 or newer.
 
-1. Upload the plugin ZIP through **Plugins → Add New Plugin → Upload Plugin**, or clone this repository as `wp-content/plugins/wayback-post-links`.
+1. Download the installable ZIP from [GitHub Releases](https://github.com/ulfben/wayback-post-links/releases/latest) and upload it through **Plugins → Add New Plugin → Upload Plugin**. You can also clone this repository as `wp-content/plugins/wayback-post-links`.
 2. Activate **Wayback Post Links**.
 3. Open **Settings → Wayback Post Links** and save a minimum age in years. The default, **0**, keeps the plugin off.
 
@@ -29,3 +29,7 @@ When enabled, the plugin sends each eligible outbound URL, including its query s
 ## License
 
 [GPL-2.0-or-later](LICENSE)
+
+## Releasing
+
+Update the plugin's `Version` and the readme's `Stable tag` to the same `X.Y.Z` version, and add a changelog entry. Commit the changes and push the matching `vX.Y.Z` tag. GitHub Actions builds the installable ZIP, lints it on PHP 7.4, and runs WordPress Plugin Check on the extracted package. Once those checks pass, the workflow creates the GitHub release and attaches that ZIP.

@@ -1,0 +1,101 @@
+name: Build and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check plugin
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      filename: ${{ steps.package.outputs.filename }}
+      commit: ${{ steps.package.outputs.commit }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Build installable ZIP
+        id: package
+        shell: bash
+        run: |
+          version=$(sed -n 's/^ \* Version: //p' wayback-post-links.php)
+          stable_tag=$(sed -n 's/^Stable tag: //p' readme.txt)
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || "$version" != "$stable_tag" ]]; then
+            echo '::error::The plugin Version and readme Stable tag must match and use X.Y.Z.'
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo '::error::The Git tag must match the plugin version with a v prefix.'
+            exit 1
+          fi
+
+          filename="wayback-post-links.$version.zip"
+          mkdir -p dist build
+          git archive --format=zip --prefix=wayback-post-links/ --output="dist/$filename" HEAD \
+            -- LICENSE readme.txt wayback-post-links.php
+          unzip -q "dist/$filename" -d build
+          echo "filename=$filename" >> "$GITHUB_OUTPUT"
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Set up minimum supported PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: Check PHP syntax
+        run: php -l build/wayback-post-links/wayback-post-links.php
+
+      - name: Run WordPress Plugin Check
+        uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1
+        with:
+          build-dir: build/wayback-post-links
+          strict: 'true'
+
+      - name: Save verified ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: plugin-zip
+          path: dist/${{ steps.package.outputs.filename }}
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  release:
+    name: Publish GitHub release
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: publish-${{ github.ref }}
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified ZIP
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: plugin-zip
+
+      - name: Publish tagged release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ZIP_NAME: ${{ needs.build.outputs.filename }}
+          CHECKED_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          tagged_commit=$(gh api "repos/$GH_REPO/commits/tags%2F$GITHUB_REF_NAME" --jq .sha)
+          if [[ "$tagged_commit" != "$CHECKED_COMMIT" ]]; then
+            echo '::error::The release tag no longer points to the checked commit.'
+            exit 1
+          fi
+          gh release create "$GITHUB_REF_NAME" "$ZIP_NAME" \
+            --verify-tag --generate-notes --title "Wayback Post Links ${GITHUB_REF_NAME#v}"
