@@ -1,0 +1,31 @@
+# Wayback Post Links
+
+Wayback Post Links is a WordPress plugin that shows readers what an older post was linking to around the time it was published. A link can still work today and lead to a rewritten article, a redesigned site, or a domain with a new owner.
+
+For example, set the minimum age to **10 years**. When a post reaches its tenth anniversary, an outbound link can point to the Wayback Machine capture closest to that post's publication date. The capture must be within **365 days** of publication. When there's no qualifying capture, readers get the original link.
+
+## Installation
+
+Requires WordPress 6.2 and PHP 7.4 or newer.
+
+1. Upload the plugin ZIP through **Plugins → Add New Plugin → Upload Plugin**, or clone this repository as `wp-content/plugins/wayback-post-links`.
+2. Activate **Wayback Post Links**.
+3. Open **Settings → Wayback Post Links** and save a minimum age in years. The default, **0**, keeps the plugin off.
+
+## How it works
+
+- The plugin scans outbound HTTP and HTTPS hyperlinks in the body of public posts. It skips links to the site's own hostnames and to the Internet Archive.
+- WP-Cron handles lookups in batches of up to five URLs every five minutes. On a large blog, existing posts will pick up archive links gradually.
+- WordPress substitutes the destination when it displays the post. You can edit the original URL in the post editor, or set the age to **0** to restore the original links across the site. Full-page caches will show the change after a refresh or purge.
+
+The scope is links in post content. Image sources, video embeds, page-builder fields, and other metadata need their own handling.
+
+The Internet Archive's Link Fixer is a separate tool for finding or creating captures and using them if a live link fails. Wayback Post Links reads existing captures and chooses one relative to the date of the individual post. [Internet Archive Link Fixer](https://wordpress.org/plugins/internet-archive-wayback-machine-link-fixer/)
+
+## External service and data
+
+When enabled, the plugin sends each eligible outbound URL, including its query string, and the post's UTC publication timestamp to the Internet Archive's Availability API. It adds URL fragments locally. WordPress stores the results and retry times in post metadata. [Wayback Machine Availability API](https://archive.org/help/wayback_api.php) · [Internet Archive terms](https://archive.org/about/terms.php) · [Internet Archive privacy policy](https://archive.org/about/privacy.php)
+
+## License
+
+[GPL-2.0-or-later](LICENSE)
