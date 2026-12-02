@@ -92,7 +92,7 @@ jobs:
           ZIP_NAME: ${{ needs.build.outputs.filename }}
           CHECKED_COMMIT: ${{ needs.build.outputs.commit }}
         run: |
-          tagged_commit=$(gh api "repos/$GH_REPO/commits/tags%2F$GITHUB_REF_NAME" --jq .sha)
+          tagged_commit=$(gh api "repos/$GH_REPO/commits/refs%2Ftags%2F$GITHUB_REF_NAME" --jq .sha)
           if [[ "$tagged_commit" != "$CHECKED_COMMIT" ]]; then
             echo '::error::The release tag no longer points to the checked commit.'
             exit 1

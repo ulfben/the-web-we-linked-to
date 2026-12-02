@@ -1,5 +1,7 @@
 # Wayback Post Links
 
+[![Build and release](https://github.com/ulfben/wayback-post-links/actions/workflows/build-release.yml/badge.svg?branch=main&event=push)](https://github.com/ulfben/wayback-post-links/actions/workflows/build-release.yml)
+
 Wayback Post Links is a WordPress plugin that shows readers what an older post was linking to around the time it was published. A link can still work today and lead to a rewritten article, a redesigned site, or a domain with a new owner.
 
 For example, set the minimum age to **10 years**. When a post reaches its tenth anniversary, an outbound link can point to the Wayback Machine capture closest to that post's publication date. The capture must be within **365 days** of publication. When there's no qualifying capture, readers get the original link.
