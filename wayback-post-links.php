@@ -266,7 +266,8 @@ function lookup_snapshot( $url, $publication ) {
 	}
 
 	$body = json_decode( wp_remote_retrieve_body( $response ), true );
-	if ( ! isset( $body['archived_snapshots'] ) || ! is_array( $body['archived_snapshots'] ) ) {
+	// Availability can report an upstream failure inside a successful HTTP response.
+	if ( isset( $body['error'] ) || ! isset( $body['archived_snapshots'] ) || ! is_array( $body['archived_snapshots'] ) ) {
 		return null;
 	}
 	if ( empty( $body['archived_snapshots'] ) ) {
