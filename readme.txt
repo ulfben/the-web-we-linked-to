@@ -38,6 +38,14 @@ WP-Cron checks up to five URLs per run and normally runs this task every five mi
 
 Enter **0** in the settings or deactivate the plugin. WordPress can then display the original links stored in the post editor. If you use a full-page cache, purge affected pages for the change to appear straight away.
 
+= How does this work with other link plugins? =
+
+Say a 2016 blog post links to a conference program. The link still works today, but it now shows this year’s program. Wayback Post Links can send readers to a saved copy from around 2016, so they can see the program the post was actually talking about.
+
+The Internet Archive’s Link Fixer and Archivarix Broken Links Recovery help when a link stops working. Link Fixer can also ask the Wayback Machine to save a linked page while it’s still online. [Wayback Machine Link Fixer](https://wordpress.org/plugins/internet-archive-wayback-machine-link-fixer/) · [Archivarix Broken Links Recovery](https://wordpress.org/plugins/archivarix-broken-links-recovery/)
+
+**Running both Wayback Post Links and Link Fixer makes sense.** Link Fixer can help save the pages you link to today. As your posts get older, Wayback Post Links can use those saved copies to show readers what you were pointing to at the time.
+
 == External Services ==
 
 Setting a positive minimum age enables lookups through the Internet Archive's Wayback Machine Availability API. WordPress sends the outbound URL, including its query string, and the post's UTC publication timestamp to `archive.org` to find the closest capture. It adds any URL fragment locally when displaying the link. Results and retry times are stored in WordPress for each post, and the API is available without an account. [API documentation](https://archive.org/help/wayback_api.php) · [Terms of use](https://archive.org/about/terms.php) · [Privacy policy](https://archive.org/about/privacy.php)

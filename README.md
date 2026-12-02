@@ -22,7 +22,13 @@ Requires WordPress 6.2 and PHP 7.4 or newer.
 
 The scope is links in post content. Image sources, video embeds, page-builder fields, and other metadata need their own handling.
 
-The Internet Archive's Link Fixer is a separate tool for finding or creating captures and using them if a live link fails. Wayback Post Links reads existing captures and chooses one relative to the date of the individual post. [Internet Archive Link Fixer](https://wordpress.org/plugins/internet-archive-wayback-machine-link-fixer/)
+## How this works with other link plugins
+
+Say a 2016 blog post links to a conference program. The link still works today, but it now shows this year’s program. Wayback Post Links can send readers to a saved copy from around 2016, so they can see the program the post was actually talking about.
+
+The Internet Archive’s Link Fixer and Archivarix Broken Links Recovery help when a link stops working. Link Fixer can also ask the Wayback Machine to save a linked page while it’s still online. [Wayback Machine Link Fixer](https://wordpress.org/plugins/internet-archive-wayback-machine-link-fixer/) · [Archivarix Broken Links Recovery](https://wordpress.org/plugins/archivarix-broken-links-recovery/)
+
+**Running both Wayback Post Links and Link Fixer makes sense.** Link Fixer can help save the pages you link to today. As your posts get older, Wayback Post Links can use those saved copies to show readers what you were pointing to at the time.
 
 ## External service and data
 
