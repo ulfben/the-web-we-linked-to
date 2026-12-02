@@ -4,7 +4,7 @@ Tags: wayback machine, internet archive, link rot, external links
 Requires at least: 6.2
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -43,6 +43,9 @@ Enter **0** in the settings or deactivate the plugin. WordPress can then display
 Setting a positive minimum age enables lookups through the Internet Archive's Wayback Machine Availability API. WordPress sends the outbound URL, including its query string, and the post's UTC publication timestamp to `archive.org` to find the closest capture. It adds any URL fragment locally when displaying the link. Results and retry times are stored in WordPress for each post, and the API is available without an account. [API documentation](https://archive.org/help/wayback_api.php) · [Terms of use](https://archive.org/about/terms.php) · [Privacy policy](https://archive.org/about/privacy.php)
 
 == Changelog ==
+
+= 0.1.1 =
+* Retry Wayback Machine API errors reported inside successful HTTP responses.
 
 = 0.1.0 =
 * Add age-based rewriting to publication-era snapshots and background Wayback Machine lookups.

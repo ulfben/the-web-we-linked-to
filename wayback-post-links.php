@@ -3,7 +3,7 @@
  * Plugin Name: Wayback Post Links
  * Plugin URI: https://github.com/ulfben/wayback-post-links
  * Description: Show links to publication-era Wayback Machine snapshots in older posts.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Ulf Benjaminsson
