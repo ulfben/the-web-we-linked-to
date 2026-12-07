@@ -1,8 +1,8 @@
-# Wayback Post Links
+# The Web We Linked To
 
-[![Build and release](https://github.com/ulfben/wayback-post-links/actions/workflows/build-release.yml/badge.svg?branch=main&event=push)](https://github.com/ulfben/wayback-post-links/actions/workflows/build-release.yml)
+[![Build and release](https://github.com/ulfben/the-web-we-linked-to/actions/workflows/build-release.yml/badge.svg?branch=main&event=push)](https://github.com/ulfben/the-web-we-linked-to/actions/workflows/build-release.yml)
 
-Wayback Post Links is a WordPress plugin that shows readers what an older post was linking to around the time it was published. A link can still work today and lead to a rewritten article, a redesigned site, or a domain with a new owner.
+The Web We Linked To is an independent WordPress plugin that shows readers what an older post was linking to around the time it was published. A link can still work today and lead to a rewritten article, a redesigned site, or a domain with a new owner.
 
 For example, set the minimum age to **10 years**. When a post reaches its tenth anniversary, an outbound link can point to the Wayback Machine capture closest to that post's publication date. The capture must be within **365 days** of publication. When there's no qualifying capture, readers get the original link.
 
@@ -10,9 +10,11 @@ For example, set the minimum age to **10 years**. When a post reaches its tenth 
 
 Requires WordPress 6.2 and PHP 7.4 or newer.
 
-1. Download the installable ZIP from [GitHub Releases](https://github.com/ulfben/wayback-post-links/releases/latest) and upload it through **Plugins → Add New Plugin → Upload Plugin**. You can also clone this repository as `wp-content/plugins/wayback-post-links`.
-2. Activate **Wayback Post Links**.
-3. Open **Settings → Wayback Post Links** and save a minimum age in years. The default, **0**, keeps the plugin off.
+1. Upload the installable ZIP through **Plugins → Add New Plugin → Upload Plugin** or clone this repository as `wp-content/plugins/the-web-we-linked-to`.
+2. Activate **The Web We Linked To**.
+3. Open **Settings → The Web We Linked To** and save a minimum age in years. The default, **0**, keeps the plugin off.
+
+Versions through 0.1.1 appear in WordPress as **Wayback Post Links**. To switch to the renamed plugin, deactivate the older copy before activating **The Web We Linked To**. The renamed plugin picks up your age setting and saved archive links. [GitHub releases](https://github.com/ulfben/the-web-we-linked-to/releases)
 
 ## How it works
 
@@ -24,11 +26,11 @@ The scope is links in post content. Image sources, video embeds, page-builder fi
 
 ## How this works with other link plugins
 
-Say a 2016 blog post links to a conference program. The link still works today, but it now shows this year’s program. Wayback Post Links can send readers to a saved copy from around 2016, so they can see the program the post was actually talking about.
+Say a 2016 blog post links to a conference program. The link still works today, but it now shows this year’s program. The Web We Linked To can send readers to a saved copy from around 2016, so they can see the program the post was actually talking about.
 
 The Internet Archive’s Link Fixer and Archivarix Broken Links Recovery help when a link stops working. Link Fixer can also ask the Wayback Machine to save a linked page while it’s still online. [Wayback Machine Link Fixer](https://wordpress.org/plugins/internet-archive-wayback-machine-link-fixer/) · [Archivarix Broken Links Recovery](https://wordpress.org/plugins/archivarix-broken-links-recovery/)
 
-**Running both Wayback Post Links and Link Fixer makes sense.** Link Fixer can help save the pages you link to today. As your posts get older, Wayback Post Links can use those saved copies to show readers what you were pointing to at the time.
+**Running both The Web We Linked To and Link Fixer makes sense.** Link Fixer can help save the pages you link to today. As your posts get older, The Web We Linked To can use those saved copies to show readers what you were pointing to at the time.
 
 ## External service and data
 
