@@ -1,26 +1,27 @@
 <?php
 /**
- * Plugin Name: Wayback Post Links
- * Plugin URI: https://github.com/ulfben/wayback-post-links
- * Description: Show links to publication-era Wayback Machine snapshots in older posts.
- * Version: 0.1.1
+ * Plugin Name: The Web We Linked To
+ * Plugin URI: https://github.com/ulfben/the-web-we-linked-to
+ * Description: Show archived copies of the external pages your posts linked to, from around the time you published.
+ * Version: 0.1.2
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Ulf Benjaminsson
  * Author URI: https://www.ulfbenjaminsson.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
- * Text Domain: wayback-post-links
+ * Text Domain: the-web-we-linked-to
  *
- * @package WaybackPostLinks
+ * @package TheWebWeLinkedTo
  */
 
-namespace Wayback_Post_Links;
+namespace The_Web_We_Linked_To;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Reuse the settings, scan schedule, and cached snapshots from Wayback Post Links.
 const AGE_OPTION     = 'wayback_post_links_minimum_age';
 const CURSOR_OPTION  = 'wayback_post_links_cursor';
 const SNAPSHOTS_META = '_wayback_post_links_snapshots';
@@ -29,24 +30,50 @@ const SCAN_INTERVAL  = 'wayback_post_links_five_minutes';
 const POST_LIMIT     = 20;
 const REQUEST_LIMIT  = 5;
 
-add_action( 'admin_menu', __NAMESPACE__ . '\register_page' );
-add_action( 'admin_init', __NAMESPACE__ . '\register_settings' );
-// phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- The interval callback sets a five-minute recurrence.
-add_filter( 'cron_schedules', __NAMESPACE__ . '\register_interval' );
-add_action( 'init', __NAMESPACE__ . '\schedule_scan' );
-add_action( SCAN_HOOK, __NAMESPACE__ . '\scan_posts' );
-add_filter( 'the_content', __NAMESPACE__ . '\rewrite_links', 99 );
+add_action( 'plugins_loaded', __NAMESPACE__ . '\register_hooks' );
 register_deactivation_hook( __FILE__, __NAMESPACE__ . '\clear_schedule' );
+
+/**
+ * Register plugin hooks after WordPress has loaded any active legacy copy.
+ */
+function register_hooks() {
+	if ( function_exists( '\Wayback_Post_Links\rewrite_links' ) ) {
+		add_action( 'admin_notices', __NAMESPACE__ . '\show_legacy_notice' );
+		return;
+	}
+
+	add_action( 'admin_menu', __NAMESPACE__ . '\register_page' );
+	add_action( 'admin_init', __NAMESPACE__ . '\register_settings' );
+	// phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- The interval callback sets a five-minute recurrence.
+	add_filter( 'cron_schedules', __NAMESPACE__ . '\register_interval' );
+	add_action( 'init', __NAMESPACE__ . '\schedule_scan' );
+	add_action( SCAN_HOOK, __NAMESPACE__ . '\scan_posts' );
+	add_filter( 'the_content', __NAMESPACE__ . '\rewrite_links', 99 );
+}
+
+/**
+ * Explain how to switch to the renamed plugin when both packages are active.
+ */
+function show_legacy_notice() {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+	?>
+	<div class="notice notice-warning">
+		<p><?php esc_html_e( 'Deactivate Wayback Post Links to switch to The Web We Linked To. The new plugin will use your existing settings and saved archive links.', 'the-web-we-linked-to' ); ?></p>
+	</div>
+	<?php
+}
 
 /**
  * Add a page under the Settings menu.
  */
 function register_page() {
 	add_options_page(
-		__( 'Wayback Post Links', 'wayback-post-links' ),
-		__( 'Wayback Post Links', 'wayback-post-links' ),
+		__( 'The Web We Linked To', 'the-web-we-linked-to' ),
+		__( 'The Web We Linked To', 'the-web-we-linked-to' ),
 		'manage_options',
-		'wayback-post-links',
+		'the-web-we-linked-to',
 		__NAMESPACE__ . '\settings_page'
 	);
 }
@@ -56,7 +83,7 @@ function register_page() {
  */
 function register_settings() {
 	register_setting(
-		'wayback-post-links',
+		'the-web-we-linked-to',
 		AGE_OPTION,
 		array(
 			'type'              => 'integer',
@@ -77,23 +104,23 @@ function settings_page() {
 	}
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Wayback Post Links', 'wayback-post-links' ); ?></h1>
+		<h1><?php esc_html_e( 'The Web We Linked To', 'the-web-we-linked-to' ); ?></h1>
 		<form action="options.php" method="post">
-			<?php settings_fields( 'wayback-post-links' ); ?>
+			<?php settings_fields( 'the-web-we-linked-to' ); ?>
 			<table class="form-table" role="presentation">
 				<tr>
-					<th scope="row"><label for="wayback-post-links-age"><?php esc_html_e( 'Minimum post age in years', 'wayback-post-links' ); ?></label></th>
+					<th scope="row"><label for="the-web-we-linked-to-age"><?php esc_html_e( 'Minimum post age in years', 'the-web-we-linked-to' ); ?></label></th>
 					<td>
-						<input type="number" class="small-text" id="wayback-post-links-age"
+						<input type="number" class="small-text" id="the-web-we-linked-to-age"
 							name="<?php echo esc_attr( AGE_OPTION ); ?>" value="<?php echo esc_attr( get_option( AGE_OPTION, 0 ) ); ?>"
-							min="0" max="100" step="1" required aria-describedby="wayback-post-links-age-description">
-						<p class="description" id="wayback-post-links-age-description">
-							<?php esc_html_e( 'Enter 0 to turn rewriting and lookups off.', 'wayback-post-links' ); ?>
+							min="0" max="100" step="1" required aria-describedby="the-web-we-linked-to-age-description">
+						<p class="description" id="the-web-we-linked-to-age-description">
+							<?php esc_html_e( 'Enter 0 to turn rewriting and lookups off.', 'the-web-we-linked-to' ); ?>
 						</p>
 					</td>
 				</tr>
 			</table>
-			<p><?php esc_html_e( 'When enabled, WordPress sends public posts’ external link URLs and publication timestamps to the Internet Archive in background batches. When the Wayback Machine finds a capture within 365 days of publication, readers see the archived link. The editor keeps the original link.', 'wayback-post-links' ); ?></p>
+			<p><?php esc_html_e( 'When enabled, WordPress sends public posts’ external link URLs and publication timestamps to the Internet Archive in background batches. When the Wayback Machine finds a capture within 365 days of publication, readers see the archived link. The editor keeps the original link.', 'the-web-we-linked-to' ); ?></p>
 			<?php submit_button(); ?>
 		</form>
 	</div>
@@ -109,7 +136,7 @@ function settings_page() {
 function register_interval( $schedules ) {
 	$schedules[ SCAN_INTERVAL ] = array(
 		'interval' => 5 * MINUTE_IN_SECONDS,
-		'display'  => __( 'Every five minutes', 'wayback-post-links' ),
+		'display'  => __( 'Every five minutes', 'the-web-we-linked-to' ),
 	);
 	return $schedules;
 }
@@ -131,6 +158,9 @@ function schedule_scan() {
  * Remove the scan from the current site's schedule.
  */
 function clear_schedule() {
+	if ( function_exists( '\Wayback_Post_Links\rewrite_links' ) ) {
+		return;
+	}
 	wp_clear_scheduled_hook( SCAN_HOOK );
 }
 

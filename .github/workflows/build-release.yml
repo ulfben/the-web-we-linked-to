@@ -26,7 +26,7 @@ jobs:
         id: package
         shell: bash
         run: |
-          version=$(sed -n 's/^ \* Version: //p' wayback-post-links.php)
+          version=$(sed -n 's/^ \* Version: //p' the-web-we-linked-to.php)
           stable_tag=$(sed -n 's/^Stable tag: //p' readme.txt)
           if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || "$version" != "$stable_tag" ]]; then
             echo '::error::The plugin Version and readme Stable tag must match and use X.Y.Z.'
@@ -37,10 +37,10 @@ jobs:
             exit 1
           fi
 
-          filename="wayback-post-links.$version.zip"
+          filename="the-web-we-linked-to.$version.zip"
           mkdir -p dist build
-          git archive --format=zip --prefix=wayback-post-links/ --output="dist/$filename" HEAD \
-            -- LICENSE readme.txt wayback-post-links.php
+          git archive --format=zip --prefix=the-web-we-linked-to/ --output="dist/$filename" HEAD \
+            -- LICENSE readme.txt the-web-we-linked-to.php
           unzip -q "dist/$filename" -d build
           echo "filename=$filename" >> "$GITHUB_OUTPUT"
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -52,12 +52,12 @@ jobs:
           coverage: none
 
       - name: Check PHP syntax
-        run: php -l build/wayback-post-links/wayback-post-links.php
+        run: php -l build/the-web-we-linked-to/the-web-we-linked-to.php
 
       - name: Run WordPress Plugin Check
         uses: WordPress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1
         with:
-          build-dir: build/wayback-post-links
+          build-dir: build/the-web-we-linked-to
           strict: 'true'
 
       - name: Save verified ZIP
@@ -98,4 +98,4 @@ jobs:
             exit 1
           fi
           gh release create "$GITHUB_REF_NAME" "$ZIP_NAME" \
-            --verify-tag --generate-notes --title "Wayback Post Links ${GITHUB_REF_NAME#v}"
+            --verify-tag --generate-notes --title "The Web We Linked To ${GITHUB_REF_NAME#v}"
