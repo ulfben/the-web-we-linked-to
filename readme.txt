@@ -3,7 +3,7 @@ Contributors: ulfben
 Tags: wayback machine, internet archive, link rot, external links
 Requires at least: 6.2
 Requires PHP: 7.4
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 0.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
