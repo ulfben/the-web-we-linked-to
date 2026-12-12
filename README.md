@@ -1,4 +1,4 @@
-# The Web We Linked To
+# [![The Web We Linked To](.wordpress-org/banner-1544x500.png)](https://wordpress.org/plugins/the-web-we-linked-to/)
 
 [![Build and release](https://github.com/ulfben/the-web-we-linked-to/actions/workflows/build-release.yml/badge.svg?branch=main&event=push)](https://github.com/ulfben/the-web-we-linked-to/actions/workflows/build-release.yml)
 
